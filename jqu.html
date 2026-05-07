@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 4A</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <script>
+        // EVENT: click event
+        $(document).on("pagecreate", "#home", function(){
+            $("#eventBtn").click(function(){
+                alert("Button Clicked!");
+            });
+        });
+
+        // FORM FIX
+        $(document).on("submit", "#myForm", function(e){
+            e.preventDefault(); // stop page reload
+            alert("Form Submitted Successfully!");
+        });
+    </script>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div data-role="page" id="home">
+
+    <!-- PANEL -->
+    <div data-role="panel" id="mypanel">
+        <h3>Menu</h3>
+        <a href="#home" data-role="button">Home</a>
+        <a href="#form" data-role="button">Form</a>
+    </div>
+
+    <!-- HEADER -->
+    <div data-role="header">
+        <a href="#mypanel" class="ui-btn ui-btn-inline">Menu</a>
+        <h1>Mobile Website</h1>
+    </div>
+
+    <!-- CONTENT -->
+    <div data-role="main" class="ui-content">
+
+        <a href="#form" data-role="button" data-transition="slide">Go to Form</a>
+
+        <h3>Grid Layout</h3>
+        <div class="ui-grid-b">
+            <div class="ui-block-a"><div class="ui-bar ui-bar-a">A</div></div>
+            <div class="ui-block-b"><div class="ui-bar ui-bar-b">B</div></div>
+            <div class="ui-block-c"><div class="ui-bar ui-bar-c">C</div></div>
+        </div>
+
+        <h3>Slider</h3>
+        <input type="range" min="0" max="100" value="50">
+
+        <a href="#" id="eventBtn" data-role="button">Click Event</a>
+
+        <a href="#dialogPage" data-role="button" data-rel="dialog">Open Dialog</a>
+
+    </div>
+
+    <div data-role="footer">
+        <h4>Footer</h4>
+    </div>
+
+</div>
+
+
+<!-- FORM PAGE -->
+<div data-role="page" id="form">
+
+    <div data-role="header">
+        <h1>Form</h1>
+    </div>
+
+    <div data-role="main" class="ui-content">
+
+        <form id="myForm" data-ajax="false">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <input type="submit" value="Submit">
+        </form>
+
+        <a href="#home" data-role="button">Back</a>
+    </div>
+
+</div>
+
+
+<!-- DIALOG PAGE -->
+<div data-role="page" id="dialogPage" data-dialog="true">
+
+    <div data-role="header">
+        <h1>Dialog</h1>
+    </div>
+
+    <div data-role="main" class="ui-content">
+        <p>This is a dialog box</p>
+        <a href="#home" data-role="button">Close</a>
+    </div>
+
+</div>
+
+</body>
+</html>
